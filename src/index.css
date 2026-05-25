@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-darkbg text-white font-sans overflow-x-hidden antialiased;
+    background-image: linear-gradient(135deg, #0f1f23 0%, #142429 50%, #091316 100%);
+    min-height: 100vh;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #091316;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0c8086;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #70f0e5;
+    box-shadow: 0 0 10px #70f0e5;
+  }
+}
+
+/* Custom glow utility classes */
+.purple-glow {
+  color: #70f0e5 !important;
+  text-shadow: 0 0 10px rgba(112, 240, 229, 0.4);
+}
+
+.glow-btn {
+  @apply relative overflow-hidden transition-all duration-300 border border-accent/30 hover:border-accent hover:shadow-glow;
+}
+
+.glow-card {
+  @apply bg-darkbg-lighter/40 backdrop-blur-md border border-accent/20 rounded-lg p-6 shadow-glow transition-all duration-300 hover:shadow-glow-hover hover:-translate-y-1;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0% { transform: rotate( 0.0deg) }
+  10% { transform: rotate(14.0deg) }
+  20% { transform: rotate(-8.0deg) }
+  30% { transform: rotate(14.0deg) }
+  40% { transform: rotate(-4.0deg) }
+  55% { transform: rotate(10.0deg) }
+  70% { transform: rotate( 0.0deg) }
+  100% { transform: rotate( 0.0deg) }
+}
+
+.wave-emoji {
+  animation-name: wave;
+  animation-duration: 2.1s;
+  animation-iteration-count: infinite;
+  transform-origin: 70% 70%;
+  display: inline-block;
+}
